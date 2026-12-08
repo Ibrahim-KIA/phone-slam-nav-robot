@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DW Drive Lab | Phone-guided model car</title>
+<link rel="stylesheet" href="src/ui.css">
+</head>
+<body>
+<main>
+<header class="head">
+ <div class="brand" aria-label="DW Drive Lab"><span>DW</span><b>DRIVE LAB</b></div>
+ <div class="badge">INDOOR SIMULATION</div>
+</header>
+<div class="stage">
+ <section class="story" aria-label="Build overview">
+  <p class="overline"><span></span> PROJECT 02 / FIELD NOTES</p>
+  <h1>A room scan.<br><em>A route.</em></h1>
+  <p class="intro">Replay a phone-depth scan, tap a destination, and let the DW model car work out how to get there.</p>
+  <ol class="steps"><li><b>01</b> Map the space using recorded synthetic depth</li><li><b>02</b> Tap a confirmed free cell to send the car</li><li><b>03</b> Watch it stop and reroute around a new obstacle</li></ol>
+  <div class="car-stage" aria-label="DW model car appearance">
+   <svg viewBox="0 0 420 185" role="img" aria-label="Yellow and black DW concept car">
+    <defs><linearGradient id="body"><stop stop-color="#fdf58f"/><stop offset=".55" stop-color="#eddb52"/><stop offset="1" stop-color="#9b8a29"/></linearGradient><linearGradient id="glass"><stop stop-color="#43576e"/><stop offset="1" stop-color="#141d2c"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="13"/></filter></defs>
+    <ellipse cx="221" cy="150" rx="157" ry="24" fill="#bed49b" opacity=".34" filter="url(#glow)"/><path d="M34 145h358" stroke="#5a634d" stroke-dasharray="4 7"/>
+    <path d="M37 115 45 88 88 79 141 42 248 37 300 57 339 82 380 91 393 118 369 140H51Z" fill="url(#body)" stroke="#e5d978" stroke-width="2"/>
+    <path d="m103 80 49-32 87-3 46 16 36 23Z" fill="url(#glass)" stroke="#131c2a" stroke-width="3"/>
+    <path d="m223 45 30 40M163 48l-22 34" stroke="#d2dbb9" opacity=".22" stroke-width="2"/>
+    <path d="M50 121h328l-14 17H54Z" fill="#202621"/><path d="m348 94 23 4 7 10h-29Z" fill="#fffcd4"/><path d="m44 98 20-8-5 13H42Z" fill="#ff6657"/>
+    <g fill="#141b19" stroke="#747963" stroke-width="2"><circle cx="111" cy="128" r="27"/><circle cx="319" cy="128" r="27"/></g>
+    <g fill="#414b47" stroke="#9a9d76" stroke-width="1.5"><circle cx="111" cy="128" r="14"/><circle cx="319" cy="128" r="14"/></g>
+    <text x="214" y="117" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="27" fill="#232813">DW</text>
+   </svg>
+   <canvas id="room" width="500" height="260" role="img" aria-label="Isometric simulation view of the model rover driving in Studio A" hidden></canvas>
+   <div><b>DW-01</b><span id="room-label">Low-speed electric concept</span></div>
+  </div>
+ </section>
+ <section class="phone" aria-label="DW phone controller">
+  <div class="phone-top"><span class="dot"></span><span>DW CONTROLLER</span><span>01</span></div>
+  <div class="display">
+   <h1 class="small-title">DW Drive Lab</h1>
+   <div class="summary"><div><p>FLOOR PLAN</p><h2>Studio A</h2></div><div class="state" id="state">Standby</div></div>
+   <div class="mapwrap">
+    <canvas width="600" height="450" id="map" role="img" aria-label="Metric occupancy map for tapping a rover destination"></canvas>
+    <span class="map-id">GRID / 0.12 M</span>
+   </div>
+   <div class="legend" aria-label="Map key"><span><i></i> Free</span><span><i></i> Occupied</span><span><i></i> Unknown</span></div>
+   <div class="stats">
+    <div><b id="frames">0 / 27</b><small>Depth frames</small></div><div><b id="known">0%</b><small>Cells observed</small></div><div><b id="distance">0.00 m</b><small>Driven</small></div>
+   </div>
+   <p id="notice" role="status" aria-live="polite">Start the synthetic scan to reconstruct the map.</p>
+   <div class="actions"><button id="scan">Replay scan</button><button id="goal" disabled>Drive to marker</button><button id="block" disabled>Inject obstacle</button><button id="stop" disabled>Stop rover</button></div>
+   <p class="fine">Input: synthetic metric depth and camera poses. <span id="time-mode"></span></p>
+  </div>
+ </section>
+</div>
+<footer><span>DW / AUTONOMOUS MODEL LAB</span><span>DEPTH → MAP → ROUTE</span></footer>
+</main>
+<script type="module" src="src/app.mjs"></script>
+</body>
+</html>

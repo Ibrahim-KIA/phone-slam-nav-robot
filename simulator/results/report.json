@@ -1,0 +1,93 @@
+{
+  "simulation": "low-speed planar indoor model",
+  "sensor": "synthetic calibrated phone depth slice, not actual phone capture",
+  "cameraFrames": 27,
+  "raysPerFrame": 81,
+  "fixtureSha256": "be603a6b9072851c62623562c3154b8454f18e308e0c572148097f7baa36ed9f",
+  "grid": {
+    "columns": 60,
+    "rows": 45,
+    "resolutionM": 0.12,
+    "unknown": 576,
+    "free": 1823,
+    "occupied": 301
+  },
+  "start": {
+    "x": 1.02,
+    "y": 1.74
+  },
+  "goal": {
+    "x": 6.42,
+    "y": 3.54
+  },
+  "threeGoals": [
+    {
+      "goal": {
+        "x": 6.42,
+        "y": 3.54
+      },
+      "result": "arrived",
+      "routeM": 6.2159,
+      "final": {
+        "x": 6.42,
+        "y": 3.54
+      }
+    },
+    {
+      "goal": {
+        "x": 2.58,
+        "y": 3.78
+      },
+      "result": "arrived",
+      "routeM": 2.6862,
+      "final": {
+        "x": 2.58,
+        "y": 3.78
+      }
+    },
+    {
+      "goal": {
+        "x": 6.35,
+        "y": 1.4
+      },
+      "result": "arrived",
+      "routeM": 5.4291,
+      "final": {
+        "x": 6.3,
+        "y": 1.38
+      }
+    }
+  ],
+  "nominalRouteM": 6.2159,
+  "detourDistanceM": 6.5661,
+  "detourFinalState": "arrived",
+  "events": [
+    {
+      "state": "braking",
+      "position": {
+        "x": 2.126,
+        "y": 1.74
+      },
+      "obstacle": {
+        "x": 3.18,
+        "y": 1.74
+      }
+    },
+    {
+      "state": "replanned",
+      "position": {
+        "x": 2.126,
+        "y": 1.74
+      }
+    },
+    {
+      "state": "arrived",
+      "position": {
+        "x": 6.42,
+        "y": 3.54
+      }
+    }
+  ],
+  "verifiedPoseSamples": 333,
+  "allSamplesHaveModeledClearance": true
+}

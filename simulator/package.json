@@ -1,0 +1,11 @@
+{
+  "name": "dw-phone-map-rover",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scan": "node tools/generate-scan.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node tools/serve.mjs"
+  }
+}

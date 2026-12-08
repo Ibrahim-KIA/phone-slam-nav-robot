@@ -1,0 +1,34 @@
+[
+  {
+    "mode": "desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 820
+    },
+    "renderedDepthFrames": 27,
+    "unknownTapRejected": true,
+    "destinationTapAccepted": true,
+    "braked": true,
+    "replanned": true,
+    "stopHeld": true,
+    "arrived": true,
+    "axeViolations": 0,
+    "pageErrors": []
+  },
+  {
+    "mode": "phone",
+    "viewport": {
+      "width": 412,
+      "height": 839
+    },
+    "renderedDepthFrames": 27,
+    "unknownTapRejected": true,
+    "destinationTapAccepted": true,
+    "braked": true,
+    "replanned": true,
+    "stopHeld": true,
+    "arrived": true,
+    "axeViolations": 0,
+    "pageErrors": []
+  }
+]
